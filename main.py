@@ -12,8 +12,11 @@ def home():
 
 @app.post("/webhook")
 async def get_webhook_data(requeust : Request):
-    payload = await requeust.json()
-
+    try:
+        payload = await requeust.json()
+    except Exception:
+        return{ "error":"Invalid or empty JSON"}
+    
     events.append(payload)
 
     print("Received Event:", payload.get("action","push"))
